@@ -1,0 +1,60 @@
+[
+  {
+    "name": "sotkanet_indicators",
+    "description": "List indicators of the THL Sotkanet indicator bank (Finnish health and welfare statistics) matching English title text, returning indicator ids, titles and latest year. Source: Finnish Institute for Health and Welfare (THL).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "English title text, e.g. \"life expectancy\", \"smoking\", \"unemployment\"."
+        },
+        "limit": {
+          "type": "number",
+          "description": "Max indicators (default 20, max 100)."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "sotkanet_indicator_data",
+    "description": "Values of one THL Sotkanet indicator for a year, by municipality or region name (or the highest-valued regions), split by gender. Source: Finnish Institute for Health and Welfare (THL). Get indicator ids from sotkanet_indicators.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "indicator": {
+          "type": "number",
+          "description": "Indicator id, e.g. 127."
+        },
+        "year": {
+          "type": "number",
+          "description": "Year, e.g. 2022."
+        },
+        "region": {
+          "type": "string",
+          "description": "Part of a municipality/region name in English or Finnish, e.g. \"Helsinki\". Omit to list the top regions by value."
+        },
+        "gender": {
+          "type": "string",
+          "enum": [
+            "total",
+            "male",
+            "female"
+          ],
+          "description": "Default total."
+        },
+        "limit": {
+          "type": "number",
+          "description": "Max rows (default 20, max 100)."
+        }
+      },
+      "required": [
+        "indicator",
+        "year"
+      ]
+    }
+  }
+]

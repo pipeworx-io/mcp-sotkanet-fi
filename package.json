@@ -1,0 +1,33 @@
+{
+  "name": "@pipeworx/mcp-sotkanet-fi",
+  "version": "0.1.0",
+  "description": "Sotkanet pack. Finnish health and welfare indicators by municipality and region from THL Sotkanet.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./tools.json": "./tools.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "mcp-sotkanet-fi": "bin/cli.js"
+  },
+  "files": ["bin/", "lib/", "tools.json", "server.json"],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "pipeworx", "sotkanet-fi"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pipeworx-io/mcp-sotkanet-fi.git"
+  },
+  "mcpName": "io.github.pipeworx-io/sotkanet-fi",
+  "pipeworx": {
+    "mode": "gateway",
+    "slug": "sotkanet-fi",
+    "gatewaySlug": "sotkanet-fi",
+    "sourceHash": "v1-d04bb74311850b89e2d6a5c425af346634a62b6c79c0fe90a4d1eec1d1bef093",
+    "sourceCommit": "36b53cdffbece7d8a77ea385fbd0b0c2aa8f0610"
+  }
+}
